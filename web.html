@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One8 Commune - Final Website</title>
+    <link rel="stylesheet" href="web.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+    <div class="main-container">
+        <!-- header -->
+        <header class="main-header">
+            <div class="logo">
+                <span class="logo-text">one8 COMMUNE</span>
+            </div>
+
+            <nav class="nav-buttons">
+                <!-- Visible when user is NOT logged in -->
+                <button id="loginBtn" class="btn">Login</button>
+                <button id="signupBtn" class="btn btn-primary">Signup</button>
+
+                <!-- Visible only when user IS logged in -->
+                <button id="logoutBtn" class="btn btn-danger" style="display:none;">Logout</button>
+                <!-- /admin-panal -->
+                <a href="admin.html" id="adminLink" style="display:none;">Admin Panel</a>
+
+                <script src="https://cdn.jsdelivr.net/npm/jwt-decode/build/jwt-decode.min.js"></script>
+                <script>
+                    const token = localStorage.getItem("token");
+
+                    if (token) {
+                        const decoded = jwt_decode(token);
+                        if (decoded.role === 2) {
+                            document.getElementById("adminLink").style.display = "inline-block";
+                        }
+                    }
+                </script>
+
+            </nav>
+        </header>
+
+        <nav class="sidebar-nav">
+            <div class="sidebar-content">
+                <a href="menu.html" class="nav-item home active">Menu-Item</a>
+                <a href="#locations-section" class="nav-item locations">LOCATIONS</a>
+                <a href="#hero" class="nav-item home active">Home</a>
+                <a href="#restaurants-section" class="nav-item restaurant">Restaurant</a>
+                <a href="#virats-favourite-section" class="nav-item virat-fav">Virat's Favourite</a>
+                <a href="#book-table-form-section" class="nav-item book-table-link">Book Table</a>
+                <a href="te.html" class="nav-item contact">Menu</a>
+                <a href="#gallery-section" class="nav-item gallery">Gallery</a>
+                <a href="#press-events-section" class="nav-item press-events">Press & Events</a>
+                <a href="#instagram-section" class="nav-item instagram">Instagram</a>
+                <a href="#main-footer" class="nav-item contact">Contact</a>
+                <a href="#modal-container" class="nav-item contact">Upload & Earn</a>
+
+
+                <span class="verify-text">Verify it's you</span>
+            </div>
+        </nav>
+
+        <div class="page-content">
+
+            <div class="hero-section" id="hero">
+                <div class="hero-overlay">
+                    <h1 class="hero-text-large">EAT. DRINK. COMMUNE.</h1>
+                </div>
+            </div>
+
+            <section class="story-section" id="story-section">
+                <div class="story-content-box">
+                    <div class="story-image-container">
+                        <img src="https://i.pinimg.com/1200x/28/0d/fc/280dfc6bdd9ccaa0fae5774ea5fcc74a.jpg"
+                            alt="Virat Kohli" class="story-image">
+                    </div>
+                    <div class="story-text-container">
+                        <h2 class="story-heading">STORY BEHIND</h2>
+                        <p class="story-logo-text">ONE8 COMMUNE</p>
+                        <p class="story-content">
+                            Comfort and authentic - the words that inspired the inception of the country's first-ever
+                            one of a kind restro-bar. Holding true to its 'Commune Sensibility', everything about the
+                            space is influenced by the aura of togetherness.
+                            <br><br>
+                            From the menu and the ambience, to the decor and the service, all of what we do stems from a
+                            powerful connection that brings people of varied tastes, interests and backgrounds into one
+                            space to create unforgettable memories.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="restaurant-section" id="restaurants-section">
+                <h2 class="section-title">RESTAURANTS</h2>
+                <p class="section-subtitle">6 cities. 8 outlets. Infinite memories. And many more to come...</p>
+
+                <div class="gallery-grid" id="locations-section">
+                    <div class="gallery-item"><img
+                            src="https://i.pinimg.com/736x/21/b0/bf/21b0bf4527d6f21fafe1dee7fa3c06b5.jpg" alt="Juhu"
+                            class="item-image">
+                        <p class="item-caption">one8 Commune, Juhu,<br>Mumbai</p>
+                    </div>
+                    <div class="gallery-item"><img
+                            src="https://i.pinimg.com/1200x/a1/c1/92/a1c1922957e3b6869ac68b435d1cfbc5.jpg"
+                            alt="Aerocity" class="item-image">
+                        <p class="item-caption">one8 Commune Aerocity,<br>New Delhi</p>
+                    </div>
+                    <div class="gallery-item"><img
+                            src="https://i.pinimg.com/736x/ba/64/72/ba64723dcab7a2939c8fa572f323934a.jpg"
+                            alt="Punjabi Bagh" class="item-image">
+                        <p class="item-caption">one8 Commune Punjabi<br>Bagh, New Delhi</p>
+                    </div>
+
+                    <div class="gallery-item"><img
+                            src="https://i.pinimg.com/736x/13/3f/41/133f41ee217a6f8c0dbdc320733a8781.jpg" alt="Kolkata"
+                            class="item-image">
+                        <p class="item-caption">one8 Commune Kolkata</p>
+                    </div>
+                    <div class="gallery-item"><img
+                            src="https://i.pinimg.com/736x/a4/9e/16/a49e16d8b1df6b32bdbd20499d04d03f.jpg" alt="Pune"
+                            class="item-image">
+                        <p class="item-caption">one8 Commune Pune<span class="address-details"><br>Plot No 299, Lane
+                                'B'<br>North main road, Koregaon park<br>9607021818</span></p>
+                    </div>
+                    <div class="gallery-item"><img
+                            src="https://i.pinimg.com/736x/b9/63/ec/b963ecaaa5053167d4acb3ac14f982f4.jpg"
+                            alt="Bangalore" class="item-image">
+                        <p class="item-caption">one8 Commune Bangalore</p>
+                    </div>
+
+                    <div class="gallery-item"><img
+                            src="https://i.pinimg.com/736x/41/07/53/410753dd173fb349de774817838d3361.jpg" alt="Indore"
+                            class="item-image">
+                        <p class="item-caption">one8 Commune Indore<span class="address-details"><br>Apollo high street
+                                sec.f, slices, aramya nagar,<br>Indore MP 452010<br>9981881842, 9981881846</span></p>
+                    </div>
+                    <div class="gallery-item"><img
+                            src="https://i.pinimg.com/1200x/bf/ea/9f/bfea9f83b080e4312e23832913684fe9.jpg" alt="Gurgaon"
+                            class="item-image">
+                        <p class="item-caption">one8 Commune Gurgaon<span class="address-details"><br>Unit no. 4 ground
+                                floor The Statement Bani golf<br>course road sec-43 Gurugram Haryana -
+                                122002<br>7318000018</span></p>
+                    </div>
+                    <div class="gallery-item"><img
+                            src="https://i.pinimg.com/736x/ec/cf/01/eccf016e2551550efddf35d0408193c2.jpg" alt="Jaipur"
+                            class="item-image">
+                        <p class="item-caption">one8 Commune Jaipur<span class="address-details"><br>2nd floor, Horizon
+                                tower, Jewel Of India apartments,<br>Jawahar Lal Nehru Marg, Indra Nagar, Sector 9,
+                                Malviya<br>nagar, Jaipur, Rajasthan 302018<br>9799941818<br>communeone8@gmail.com</span>
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="virats-favourite-section" id="virats-favourite-section">
+                <div class="fav-text-container">
+                    <h2 class="fav-title">VIRAT'S FAVOURITE</h2>
+                    <p class="fav-content">
+                        Known for his passion for fitness and health, Virat's favourites are a delicious blend of
+                        exquisite flavour and abundant nutrition. Click below to explore these handpicked dishes!
+                    </p>
+                </div>
+                <div class="fav-image-container">
+                    <img src="https://i.pinimg.com/736x/0d/eb/27/0deb279e0b4066eec2dc50c8117204f8.jpg"
+                        alt="Virat Kohli at One8 Commune" class="fav-image">
+                </div>
+            </section>
+
+            <section class="gallery-section" id="gallery-section">
+                <div class="gallery-header">
+                    <h2 class="gallery-title">GALLERY</h2>
+                </div>
+
+                <div class="carousel-container">
+
+                    <div class="carousel-track">
+
+                        <div class="carousel-slide active-slide" style="height: 100px; width: 180px;">
+                            <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                                alt="Outdoor Lounge Area" class="slider-image">
+                        </div>
+
+                        <div class="carousel-slide" style="height: 100px; width: 180px;">
+                            <img src="https://plus.unsplash.com/premium_photo-1661964071015-d97428970584?q=80&w=1020&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                                alt="Indoor Pink Seating" class="slider-image">
+                        </div>
+
+                        <div class="carousel-slide" style="height: 100px; width: 180px;">
+                            <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                                alt="Another View" class="slider-image">
+                        </div>
+
+                        <div class="carousel-slide" style="height: 100px; width: 180px;">
+                            <img src="https://plus.unsplash.com/premium_photo-1661964071015-d97428970584?q=80&w=1020&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                                alt="Indoor Pink Seating" class="slider-image">
+                        </div>
+
+                        <div class="carousel-slide" style="height: 100px; width: 180px;">
+                            <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                                alt="Another View" class="slider-image">
+                        </div>
+
+                        <div class="carousel-slide" style="height: 100px; width: 180px;">
+                            <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                                alt="Another View" class="slider-image">
+                        </div>
+
+                    </div>
+
+
+                </div>
+            </section>
+
+            <section class="press-events-section" id="press-events-section">
+                <h2 class="section-title">PRESS AND EVENTS</h2>
+                <div class="event-content-wrapper">
+                    <img src="https://plus.unsplash.com/premium_photo-1661883237884-263e8de8869b?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cmVzdGF1cmFudHxlbnwwfHwwfHx8MA%3D%3D"
+                        alt="Outdoor Seating Area" class="event-bg-image">
+                    <div class="event-info-box">
+                        <p class="event-subtitle">COMMUNING AT EVENTS</p>
+                        <h3 class="event-headline">Something is always abuzz at the Commune!</h3>
+                        <p class="event-text">Click below to find out what's in store.</p>
+                        <a href="#" class="know-more-link">Know More &rarr;</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="book-table-form-section" id="book-table-form-section">
+                <h2 class="book-table-title">BOOK YOUR TABLE</h2>
+                <form class="booking-form">
+                    <div class="form-group">
+                        <label for="name" style="color: black;">Your Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Your Phone</label>
+                        E <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" name="location">
+                    </div>
+                    <div class="form-group">
+                        <label for="people">People</label>
+                        <select id="people" name="people" required>
+                            <option value=""></option>
+                            <option value="1">1 Person</option>
+                            <option value="2">2 People</option>
+                            <option value="3">3 People</option>
+                            <option value="4">4 People</option>
+                            <option value="5+">5+ People</option>
+                        </select>
+                    </div>
+                    <div class="form-group date-time-group">
+                        <label for="datetime">Date & Time</label>
+                        <input type="text" id="datetime" name="datetime">
+                    </div>
+
+                    <button type="submit" class="submit-book-btn">BOOK A TABLE</button>
+                </form>
+            </section>
+
+            <section class="instagram-section" id="instagram-section">
+                <h2 class="section-title instagram-title">JOIN US ON INSTAGRAM</h2>
+                <p class="instagram-handle">@one8.commune</p>
+                <div class="instagram-grid">
+                    <a href="https://www.instagram.com/one8.commune" target="_blank" class="insta-item">
+                        <img src="https://media.istockphoto.com/id/1829241109/photo/enjoying-a-brunch-together.jpg?s=1024x1024&w=is&k=20&c=QPHFTWoscwMSXOEGKoAKOjlCnMGszppFBrqQHdy4EGc="
+                            alt="Food" class="insta-image">
+                    </a>
+                    <a href="https://www.instagram.com/one8.commune" target="_blank" class="insta-item">
+                        <img src="https://media.istockphoto.com/id/1179405499/photo/silhouette-happy-family-people-group-celebrate-jump-for-good-life-on-weekend-concept-for-win.jpg?s=1024x1024&w=is&k=20&c=vz4qn89Vq56Xr1K8uzm3yGzlbMiweE1zIxdapigF52U="
+                            alt="Daytime Interior" class="insta-image">
+                    </a>
+                    <a href="https://www.instagram.com/one8.commune" target="_blank" class="insta-item">
+                        <img src="https://media.istockphoto.com/id/1280365986/photo/female-seller-online-store-worker-holding-scanner-scanning-parcel-bar-code-packing-e-commerce.jpg?s=1024x1024&w=is&k=20&c=aGfdnsaLtzWSKPw_MuK2Gzxp8HxL7ZSCn6_L8omQ5ls="
+                            alt="Bar Area" class="insta-image">
+                    </a>
+                </div>
+                <p class="insta-link-footer">https://www.instagram.com/one8.commune</p>
+            </section>
+            <!-- upload -section -->
+            <section>
+                <div class="upload-card">
+                    <h2>Upload Your Photo & Earn</h2>
+                    <div class="upload-area">
+                        <input type="file" id="imageUpload" accept="image/*" hidden>
+                        <label for="imageUpload" class="upload-label">
+                            <span>Click to select image</span>
+                            <p>Supported formats: JPG, PNG, GIF</p>
+                        </label>
+                    </div>
+                    <button class="upload-btn" id="uploadBtn">Upload Now</button>
+                </div>
+            </section>
+
+            <script>
+                document.getElementById("uploadBtn").addEventListener("click", async () => {
+                    const token = localStorage.getItem("token");
+                    const file = document.getElementById("imageUpload").files[0];
+
+                    if (!token) {
+                        window.location.href = "login.html";
+                        return;
+                    }
+
+                    if (!file) {
+                        alert("Please select an image before uploading!");
+                        return;
+                    }
+
+                    const formData = new FormData();
+                    formData.append("image", file);
+
+                    try {
+                        const res = await fetch("http://localhost:5000/api/upload", {
+                            method: "POST",
+                            headers: {
+                                "Authorization": `Bearer ${token}`
+                            },
+                            body: formData
+                        });
+
+                        const data = await res.json();
+                        console.log(data);
+
+                        if (res.ok) {
+                            alert("Image uploaded successfully!");
+                        } else {
+                            alert(data.msg || "Upload failed!");
+                        }
+
+                    } catch (err) {
+                        console.error(err);
+                        alert("Something went wrong!");
+                    }
+                });
+            </script>
+             <!-- Loyalty Points Section -->
+<section class="loyalty-points-section">
+    <div class="points-card" id="pointsCard">
+        <h2>Loading your points...</h2>
+    </div>
+</section>
+
+<style>
+.points-card {
+    background: #fff;
+    padding: 20px;
+    max-width: 400px;
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    font-family: Arial, sans-serif;
+}
+
+.points-card h2 {
+    margin: 0 0 10px;
+    color: #111827;
+}
+
+.points-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.points-card li {
+    background: #e0f7fa;
+    margin: 5px 0;
+    padding: 8px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.points-card li span {
+    font-weight: bold;
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/jwt-decode/build/jwt-decode.min.js"></script>
+<script>
+async function loadUserPoints() {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        document.getElementById("pointsCard").innerHTML = "<p>Please login to see your points.</p>";
+        return;
+    }
+
+    let userId;
+    try {
+        const decoded = jwt_decode(token);
+        userId = decoded._id || decoded.id; // JWT payload me jo bhi user id ho
+        if(!userId) throw new Error("User ID not found in token");
+    } catch(err) {
+        document.getElementById("pointsCard").innerHTML = "<p>Invalid token. Please login again.</p>";
+        return;
+    }
+
+    try {
+        const res = await fetch(`http://localhost:5000/api/user-points/${userId}`, {
+            headers: { "Authorization": `Bearer ${token}` }
+        });
+
+        const data = await res.json();
+        if (!data.success) throw new Error(data.message);
+
+        const user = data.user;
+
+        let html = `<h2>Total Points: ${user.points || 0}</h2>`;
+        if (user.pointsHistory && user.pointsHistory.length > 0) {
+            html += `<ul>`;
+            user.pointsHistory.forEach(ph => {
+                const date = new Date(ph.date);
+                const formattedDate = `${date.getDate()}-${date.getMonth()+1}-${date.getFullYear()}`;
+                html += `<li><span>${ph.points} points</span> by ${ph.givenByAdmin} on ${formattedDate}</li>`;
+            });
+            html += `</ul>`;
+        } else {
+            html += `<p>No points received yet.</p>`;
+        }
+
+        document.getElementById("pointsCard").innerHTML = html;
+
+    } catch (err) {
+        document.getElementById("pointsCard").innerHTML = `<p>Error: ${err.message}</p>`;
+    }
+}
+
+// Load points on page load
+loadUserPoints();
+</script>
+
+
+
+            <!-- footer -->
+            <footer class="main-footer" id="main-footer">
+                <div class="footer-content-grid">
+                    <div class="footer-col footer-branding">
+                        <p class="footer-logo-text">one8 <br> COMMUNE</p>
+                        <p class="tagline">We are fuelled by our passion for good food, great <br>people and a glorious
+                            time. Head over to the liveliest <br>commune in the city.</p>
+                        <p class="company-name">One8Commune restaurant is a part of FOURLEAF CAFE & <br>RESTAURANTS
+                            PRIVATE LIMITED</p>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon-link"><i class="fa fa-facebook"></i></a>
+                            <a href="#" class="social-icon-link"><i class="fa fa-instagram"></i></a>
+                            <a href="#" class="social-icon-link"><i class="fa fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-col footer-address">
+                        <h4 class="footer-heading">ADDRESS</h4>
+                        <p class="address-details-text">FOURLEAF CAFE & RESTAURANTS PRIVATE LIMITED <br>GST:
+                            27AAECF888BH26 <br>Ground Floor, Gauri Kunj, Kalakar Kishorkumar Ganguly <br>Marg, Kalakar
+                            Kishorkumar Ganguly Road, Juhu Tara <br>Road, Mumbai City, Maharashtra, 400049</p>
+                    </div>
+                    <div class="footer-col footer-contact">
+                        <h4 class="footer-heading">CONTACT</h4>
+                        <p>Mail: contact@one8commune.co.in</p>
+                        <p>WhatsApp: +91 9819445118</p>
+                    </div>
+                </div>
+                <div class="copyright-bar">
+                    <p>&copy; One8 Commune 2024. All rights reserved.</p>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+    <script src="frontend.js"></script>
+
+</body>
+
+</html>

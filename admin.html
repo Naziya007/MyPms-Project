@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        display: flex;
+        height: 100vh;
+    }
+
+    .sidebar {
+        width: 230px;
+        background: #111827;
+        color: white;
+        padding-top: 20px;
+    }
+
+    .sidebar h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .sidebar a {
+        display: block;
+        padding: 15px;
+        color: white;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .sidebar a:hover {
+        background: #374151;
+    }
+
+    .content {
+        flex: 1;
+        padding: 20px;
+        background: #f3f4f6;
+        overflow-y: auto;
+    }
+
+    .upload-card {
+        background: #fff;
+        padding: 10px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        max-width: 250px;
+    }
+
+    .upload-card img {
+        width: 100%;
+        height: auto;
+        border-radius: 5px;
+        margin-bottom: 5px;
+    }
+
+    .upload-card p {
+        font-size: 14px;
+        margin: 5px 0;
+    }
+
+    .upload-card button {
+        background: #e53935;
+        border: none;
+        color: white;
+        padding: 5px 8px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 13px;
+        margin-right: 5px;
+    }
+
+    .upload-card button:hover {
+        background: #c62828;
+    }
+
+    .upload-card input {
+        width: 60px;
+        padding: 3px;
+        margin-right: 5px;
+        font-size: 13px;
+    }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a onclick="loadDashboard()">Dashboard</a>
+    <a onclick="loadUploads()">View Uploads</a>
+    <a onclick="logout()">Logout</a>
+</div>
+
+<div class="content" id="contentBox">
+    <h1>Loading...</h1>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jwt-decode/build/jwt-decode.min.js"></script>
+<script>
+const token = localStorage.getItem("token");
+
+// -------------------------------
+// 🔐 Step 1: CHECK ADMIN ACCESS
+// -------------------------------
+async function verifyAdmin() {
+    if (!token) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    try {
+        const res = await fetch("http://localhost:5000/api/admin-only", {
+            method: "GET",
+            headers: { "Authorization": `Bearer ${token}` }
+        });
+
+        if (res.status !== 200) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        const decoded = jwt_decode(token);
+        if (decoded.role !== 2) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        loadDashboard();
+    } catch (err) {
+        window.location.href = "login.html";
+    }
+}
+
+verifyAdmin();
+
+// -------------------------------
+async function loadDashboard() {
+    const token = localStorage.getItem("token");
+
+    const res = await fetch("http://localhost:5000/api/me", {
+        method: "GET",
+        headers: {
+            "Authorization": `Bearer ${token}`,
+        }
+    });
+
+    const user = await res.json();
+
+    document.getElementById("contentBox").innerHTML = `
+        <h1>Welcome ${user.name} 👋</h1>
+
+        <div style="
+            padding:15px;
+            margin-top:15px;
+            background:white;
+            border-radius:10px;
+            box-shadow:0 2px 5px rgba(0,0,0,0.1)
+        ">
+            <p><b>Name:</b> ${user.name}</p>
+            <p><b>Email:</b> ${user.email}</p>
+            <p><b>Role:</b> ${user.role === 2 ? "Admin" : "User"}</p>
+        </div>
+    `;
+}
+
+// -------------------------------
+// 📌 Show Uploaded Images List
+// -------------------------------
+async function loadUploads() {
+    try {
+        const res = await fetch("http://localhost:5000/api/uploads-list", {
+            headers: { "Authorization": `Bearer ${token}` }
+        });
+        const data = await res.json();
+
+        let html = "<h2>Uploaded Files</h2>";
+        if (data.length === 0) html += "<p>No uploads yet.</p>";
+
+        data.forEach(file => {
+            html += `
+                <div class="upload-card">
+                    <img src="${file.url}" alt="Uploaded Image">
+                    <p>Uploaded by: ${file.user.name}</p>
+                    <button onclick="deleteImage('${file._id}')">Deny</button>
+                    <span id="points-container-${file._id}">
+                        <button onclick="showPointsInput('${file._id}')">Give Points</button>
+                    </span>
+                </div>
+            `;
+        });
+
+        document.getElementById("contentBox").innerHTML = html;
+    } catch (err) {
+        document.getElementById("contentBox").innerHTML = "<p>Error loading uploads.</p>";
+    }
+}
+
+// -------------------------------
+// 🚪 Delete Image (Admin only)
+// -------------------------------
+async function deleteImage(id) {
+    if (!confirm("Are you sure you want to delete this image?")) return;
+
+    try {
+        const res = await fetch(`http://localhost:5000/api/upload/${id}`, {
+            method: "DELETE",
+            headers: { "Authorization": `Bearer ${token}` }
+        });
+
+        const data = await res.json();
+        alert(data.message);
+        loadUploads(); // reload list after deletion
+    } catch (err) {
+        alert("Error deleting image");
+    }
+}
+
+// -------------------------------
+// Show input box to give points
+// -------------------------------
+// Show input box instead of button
+function showPointsInput(imageId) {
+    const container = document.getElementById(`points-container-${imageId}`);
+    container.innerHTML = `
+        <input type="number" id="points-input-${imageId}" 
+               placeholder="1-10" 
+               min="1" max="10" 
+               style="width:60px; margin-right:5px;">
+        <button onclick="givePoints('${imageId}')">Submit</button>
+    `;
+}
+
+// -------------------------------
+// Send points to backend
+async function givePoints(imageId) {
+    const input = document.getElementById(`points-input-${imageId}`);
+    let points = parseInt(input.value.trim(), 10);  // convert to number
+    if (!points || points < 1 || points > 10) {
+        return alert("Points must be between 1 and 10");
+    }
+
+    try {
+        const res = await fetch(`http://localhost:5000/api/give-points/${imageId}`, {
+            method: "POST",
+            headers: {
+                "Authorization": `Bearer ${token}`,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ points })
+        });
+
+        const data = await res.json();
+        // Update container to show given points
+        const container = document.getElementById(`points-container-${imageId}`);
+        container.innerHTML = ` <p><b> Loyality Points Given:</b> ${data.newPoints}</p>
+            <button class="green-btn" onclick="redeemPoints('${data.userId}', '${imageId}')">Redeem</button>
+        `;
+
+    } catch (err) {
+        alert("Error giving points");
+    }
+}
+// 💸 REDEEM USER POINTS (Reset to 0)
+// -------------------------------
+async function redeemPoints(userId, imageId) {
+    if (!confirm("Redeem this user's points?")) return;
+
+    try {
+        const res = await fetch(`http://localhost:5000/api/redeem-points/${userId}`, {
+            method: "POST",
+            headers: { "Authorization": `Bearer ${token}` }
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+            alert("Points redeemed!");
+
+            const container = document.getElementById(`points-container-${imageId}`);
+            container.innerHTML = `<p><b>User Loyality Points Reset to 0</b></p>`;
+        } else {
+            alert(data.message);
+        }
+    } catch (err) {
+        alert("Error redeeming points");
+    }
+}
+
+
+// -------------------------------
+// 🚪 Logout
+// -------------------------------
+function logout() {
+    localStorage.removeItem("token");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
+
+
+

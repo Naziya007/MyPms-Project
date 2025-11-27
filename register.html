@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Signup</title>
+
+    <style>
+    body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(145deg, #e6e6e6, #f5f5f5);
+    font-family: "Poppins", sans-serif;
+}
+
+/* --- Card Box --- */
+.box {
+    width: 360px;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 18px;
+
+    box-shadow: 
+        10px 10px 25px rgba(0,0,0,0.15),
+        -5px -5px 20px rgba(255,255,255,0.8);
+
+    animation: fadeIn 0.6s ease;
+}
+
+/* Heading */
+.box h2 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+/* Inputs */
+.box input {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    font-size: 15px;
+
+    background: #f0f0f0;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.box input:focus {
+    border-color: #9a9a9a;
+    background: #fafafa;
+}
+
+/* Button */
+.box button {
+    width: 100%;
+    padding: 12px;
+    background: #4a4a4a;
+
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.box button:hover {
+    background: #2f2f2f;
+    transform: scale(1.02);
+}
+
+/* Link */
+.box p {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+    color: #555;
+}
+
+.box a {
+    color: #111;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+    </style>
+</head>
+
+<body>
+
+   <div class="box">
+    <h2>Signup</h2>
+
+    <input type="text" id="name" placeholder="Enter name">
+    <input type="email" id="email" placeholder="Enter email">
+    <input type="password" id="password" placeholder="Create password">
+
+    <button onclick="registerUser()">Signup</button>
+
+    <p>Already have an account? <a href="login.html">Login</a></p>
+</div>
+
+    <script>
+    async function registerUser() {
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        try {
+            const res = await fetch("http://localhost:5000/api/auth/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, email, password })
+            });
+
+            const data = await res.json();
+            console.log(data);
+
+            if (res.ok) {
+                // Token save
+                localStorage.setItem("token", data.token);
+                alert("Signup Successful!");
+
+                // Redirect to web.html after signup
+                window.location.href = "web.html";
+            } else {
+                alert(data.msg || "Signup failed!");
+            }
+        } catch (err) {
+            console.error("Error:", err);
+            alert("Something went wrong. Please try again.");
+        }
+    }
+</script>
+
+
+</body>
+</html>
