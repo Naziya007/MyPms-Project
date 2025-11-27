@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Login</title>
+    <title>Signup</title>
 
     <style>
-      body {
+    body {
     margin: 0;
     padding: 0;
     height: 100vh;
@@ -13,7 +13,6 @@
     justify-content: center;
     align-items: center;
 
-    /* Soft grey gradient */
     background: linear-gradient(145deg, #e6e6e6, #f5f5f5);
     font-family: "Poppins", sans-serif;
 }
@@ -81,7 +80,7 @@
     transform: scale(1.02);
 }
 
-/* Signup link */
+/* Link */
 .box p {
     margin-top: 15px;
     text-align: center;
@@ -100,70 +99,56 @@
     from { opacity: 0; transform: translateY(-10px); }
     to { opacity: 1; transform: translateY(0); }
 }
-
-
     </style>
 </head>
 
 <body>
 
- <div class="box">
-    <h2>Login</h2>
+   <div class="box">
+    <h2>Signup</h2>
 
+    <input type="text" id="name" placeholder="Enter name">
     <input type="email" id="email" placeholder="Enter email">
-    <input type="password" id="password" placeholder="Enter password">
+    <input type="password" id="password" placeholder="Create password">
 
-    <button onclick="loginUser()">Login</button>
+    <button onclick="registerUser()">Signup</button>
 
-    <p>Don’t have an account? <a href="register.html">Signup</a></p>
+    <p>Already have an account? <a href="login.html">Login</a></p>
 </div>
 
- <script src="https://cdn.jsdelivr.net/npm/jwt-decode/build/jwt-decode.min.js"></script>
-<script>
-async function loginUser() {
-    const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
+    <script>
+    async function registerUser() {
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
 
-    if(!email || !password){
-        alert("Please enter email and password!");
-        return;
-    }
+        try {
+            const res = await fetch("https://mypms-project-1.onrender.com/api/auth/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, email, password })
+            });
 
-    try {
-        const res = await fetch("http://localhost:5000/api/auth/login", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email, password })
-        });
+            const data = await res.json();
+            console.log(data);
 
-        const data = await res.json();
-        console.log("Login Response:", data);
+            if (res.ok) {
+                // Token save
+                localStorage.setItem("token", data.token);
+                alert("Signup Successful!");
 
-        if (res.ok && data.token) {
-            // Save token
-            localStorage.setItem("token", data.token);
-
-            // Decode token to get role
-            const decoded = jwt_decode(data.token);
-            console.log("Decoded Token:", decoded);
-
-            // Redirect based on role
-            if (decoded.role === 2) {
-                window.location.href = "admin.html"; // admin
+                // Redirect to web.html after signup
+                window.location.href = "web.html";
             } else {
-                window.location.href = "web.html";   // normal user
+                alert(data.msg || "Signup failed!");
             }
-
-        } else {
-            alert(data.msg || "Invalid credentials!");
+        } catch (err) {
+            console.error("Error:", err);
+            alert("Something went wrong. Please try again.");
         }
-
-    } catch (err) {
-        console.error("Login Error:", err);
-        alert("Something went wrong. Try again!");
     }
-}
 </script>
+
 
 </body>
 </html>

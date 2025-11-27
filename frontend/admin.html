@@ -113,7 +113,7 @@ async function verifyAdmin() {
     }
 
     try {
-        const res = await fetch("http://localhost:5000/api/admin-only", {
+        const res = await fetch("https://mypms-project-1.onrender.com/api/admin-only", {
             method: "GET",
             headers: { "Authorization": `Bearer ${token}` }
         });
@@ -141,7 +141,7 @@ verifyAdmin();
 async function loadDashboard() {
     const token = localStorage.getItem("token");
 
-    const res = await fetch("http://localhost:5000/api/me", {
+    const res = await fetch("https://mypms-project-1.onrender.com/api/me", {
         method: "GET",
         headers: {
             "Authorization": `Bearer ${token}`,
@@ -172,7 +172,7 @@ async function loadDashboard() {
 // -------------------------------
 async function loadUploads() {
     try {
-        const res = await fetch("http://localhost:5000/api/uploads-list", {
+        const res = await fetch("https://mypms-project-1.onrender.com/api/uploads-list", {
             headers: { "Authorization": `Bearer ${token}` }
         });
         const data = await res.json();
@@ -206,7 +206,7 @@ async function deleteImage(id) {
     if (!confirm("Are you sure you want to delete this image?")) return;
 
     try {
-        const res = await fetch(`http://localhost:5000/api/upload/${id}`, {
+        const res = await fetch(`https://mypms-project-1.onrender.com/api/upload/${id}`, {
             method: "DELETE",
             headers: { "Authorization": `Bearer ${token}` }
         });
@@ -244,7 +244,7 @@ async function givePoints(imageId) {
     }
 
     try {
-        const res = await fetch(`http://localhost:5000/api/give-points/${imageId}`, {
+        const res = await fetch(`https://mypms-project-1.onrender.com/api/give-points/${imageId}`, {
             method: "POST",
             headers: {
                 "Authorization": `Bearer ${token}`,
@@ -270,7 +270,7 @@ async function redeemPoints(userId, imageId) {
     if (!confirm("Redeem this user's points?")) return;
 
     try {
-        const res = await fetch(`http://localhost:5000/api/redeem-points/${userId}`, {
+        const res = await fetch(`https://mypms-project-1.onrender.com/api/redeem-points/${userId}`, {
             method: "POST",
             headers: { "Authorization": `Bearer ${token}` }
         });

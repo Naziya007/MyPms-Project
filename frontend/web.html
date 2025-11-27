@@ -316,7 +316,7 @@
                     formData.append("image", file);
 
                     try {
-                        const res = await fetch("http://localhost:5000/api/upload", {
+                        const res = await fetch("https://mypms-project-1.onrender.com/api/upload", {
                             method: "POST",
                             headers: {
                                 "Authorization": `Bearer ${token}`
@@ -402,7 +402,7 @@ async function loadUserPoints() {
     }
 
     try {
-        const res = await fetch(`http://localhost:5000/api/user-points/${userId}`, {
+        const res = await fetch(`https://mypms-project-1.onrender.com/api/user-points/${userId}`, {
             headers: { "Authorization": `Bearer ${token}` }
         });
 

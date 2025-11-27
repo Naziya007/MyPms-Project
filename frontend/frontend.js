@@ -28,7 +28,7 @@
         localStorage.removeItem("token");
 
         // Optional: call backend logout
-        fetch("http://localhost:5000/api/auth/logout", { method: "POST" });
+        fetch("https://mypms-project-1.onrender.com/api/auth/logout", { method: "POST" });
 
         alert("Logged out!");
         window.location.reload(); // Refresh to update UI
